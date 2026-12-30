@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow" />
+<title>근로계약서 전자서명</title>
+</head>
+<body>
+<style>
+  :root { --bg:#f8f1e7; --paper:#fffdf8; --paper2:#fbf5ea; --ink:#2e2422; --ink2:#5c4d49; --muted:#7a6a66; --line:#e6d9c8; --line2:#d8c7b3; --rose:#7c5a52; --rose-deep:#63463f; --rose-soft:#f3e6df; --sage:#4e6e63; --sage-deep:#3d594f; --sage-soft:#e3ede8; --warn:#9a5b16; --warn-bg:#fcefdc; --danger:#a8322a; --danger-bg:#fbe6e3; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif; font-size:15px; line-height:1.55; word-break:keep-all; overflow-wrap:anywhere; }
+  button, input, textarea { font-family:inherit; color:inherit; }
+  button { cursor:pointer; }
+  .wrap { max-width:860px; margin:0 auto; padding:14px 14px 60px; }
+  .hero { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:15px 16px; margin-bottom:10px; box-shadow:0 2px 10px rgba(70,45,30,.06); }
+  .hero .org { margin:0 0 4px; font-size:12.5px; font-weight:700; letter-spacing:.06em; color:var(--rose); }
+  .hero h1 { margin:0; font-size:20px; font-weight:700; line-height:1.3; }
+  .hero p { margin:4px 0 0; font-size:13.5px; color:var(--muted); }
+  .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin:11px 0 0; }
+  .step { display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:700; color:var(--muted); background:var(--paper2); border-radius:10px; padding:8px 9px; }
+  .step i { width:20px; height:20px; border-radius:50%; background:var(--line); color:var(--ink2); display:grid; place-items:center; font-style:normal; font-size:11.5px; font-weight:800; flex-shrink:0; }
+  .step.on { color:var(--rose-deep); background:var(--rose-soft); }
+  .step.on i { background:var(--rose); color:#fff; }
+  .step.done { color:var(--sage-deep); background:var(--sage-soft); }
+  .step.done i { background:var(--sage); color:#fff; }
+  .doc-scroll { max-height:62vh; overflow-y:auto; -webkit-overflow-scrolling:touch; border-radius:16px; border:1px solid var(--line); background:#fff; box-shadow:inset 0 -18px 18px -18px rgba(90,60,40,.25); }
+  .doc-scroll.done { max-height:none; overflow:visible; box-shadow:none; }
+  .doc { background:#fff; color:#241b18; padding:26px 22px 24px; font-size:14px; line-height:1.78; word-break:keep-all; overflow-wrap:anywhere; }
+  @media (min-width:760px) { .doc { padding:36px 42px 34px; font-size:14.5px; } }
+  .doc .doc-top { text-align:center; border-bottom:2px solid #7c5a52; padding-bottom:12px; margin-bottom:14px; }
+  .doc .doc-org { font-size:12.5px; letter-spacing:.08em; color:#7c5a52; font-weight:700; margin:0 0 4px; }
+  .doc h2.doc-title { margin:0; font-size:24px; font-weight:700; letter-spacing:.04em; color:#241b18; line-height:1.35; }
+  .doc .doc-sub { margin:4px 0 0; font-size:12.5px; color:#7a6a66; }
+  .doc .doc-badge { display:inline-block; margin-top:8px; padding:3px 12px; border-radius:999px; background:#f3e6df; color:#63463f; font-size:12.5px; font-weight:700; }
+  .doc .doc-warn { background:#fbe6e3; color:#a8322a; border-radius:8px; padding:7px 10px; font-size:12.5px; font-weight:700; margin:0 0 10px; }
+  .doc table.party { width:100%; border-collapse:collapse; margin:0 0 12px; font-size:13px; }
+  .doc table.party th { width:26%; text-align:left; background:#faf3ea; color:#63463f; font-weight:700; border:1px solid #e2d4c3; padding:6px 9px; vertical-align:top; }
+  .doc table.party td { border:1px solid #e2d4c3; padding:6px 9px; }
+  .doc table.party tr.grp th { text-align:center; background:#f3e6df; letter-spacing:.05em; }
+  .doc .art { margin:14px 0 3px; font-size:14px; font-weight:800; color:#5b3e37; line-height:1.5; }
+  .doc p { margin:0 0 3px; }
+  .doc p.p2 { padding-left:1.15em; text-indent:-1.15em; }
+  .doc table.data { width:100%; border-collapse:collapse; margin:7px 0 8px; font-size:12.8px; }
+  .doc table.data th, .doc table.data td { border:1px solid #e2d4c3; padding:5px 8px; text-align:center; vertical-align:middle; }
+  .doc table.data th { background:#faf3ea; color:#63463f; font-weight:700; }
+  .doc table.data td.l { text-align:left; }
+  .doc table.data tr.total td { font-weight:800; background:#faf6ef; }
+  .doc .doc-foot { margin-top:16px; text-align:center; font-size:13px; color:#5b4e4a; }
+  .doc .sign-date { text-align:center; font-size:14px; font-weight:700; margin:16px 0 12px; letter-spacing:.02em; }
+  .doc .sign-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:520px) { .doc .sign-grid { grid-template-columns:1fr; } }
+  .doc .sign-box { border:1px solid #d9c9b6; border-radius:10px; padding:10px 12px 8px; background:#fffdf9; min-height:108px; display:flex; flex-direction:column; }
+  .doc .sign-role { font-size:11.5px; font-weight:700; color:#7c5a52; letter-spacing:.04em; }
+  .doc .sign-name { font-size:13.5px; font-weight:700; margin-top:1px; }
+  .doc .sign-img-wrap { flex:1; display:grid; place-items:center; min-height:58px; padding-top:4px; }
+  .doc .sign-img-wrap img { max-height:74px; max-width:100%; display:block; }
+  .doc .sign-img-wrap .stamp { max-height:104px; height:auto; }
+  .doc .sign-img-wrap .blank { font-size:12px; color:#9a8b87; border:1px dashed #cfc0ae; border-radius:8px; padding:12px 18px; }
+  .doc .sign-img-wrap .signed-tag { font-size:11.5px; color:#4e6e63; font-weight:700; }
+  .scroll-hint { font-size:12.3px; color:var(--sage-deep); font-weight:700; text-align:center; padding:6px 0 0; }
+  .scroll-hint.hide { display:none; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:15px 16px; margin-top:10px; box-shadow:0 2px 10px rgba(70,45,30,.06); }
+  .card h3 { margin:0 0 4px; font-size:16px; font-weight:800; display:flex; align-items:center; gap:8px; }
+  .card h3 .n { width:24px; height:24px; border-radius:50%; background:var(--rose); color:#fff; font-size:12.5px; display:grid; place-items:center; flex-shrink:0; }
+  .card .lead { margin:0 0 8px; font-size:13px; color:var(--muted); }
+  .card.locked { opacity:.72; }
+  .chk-row { display:flex; align-items:flex-start; gap:9px; padding:8px 0; }
+  .chk-row input { width:22px; height:22px; margin:1px 0 0; flex-shrink:0; accent-color:var(--rose); }
+  .chk-row label { font-size:14px; line-height:1.5; }
+  .sign-canvas-box { border:1.5px dashed var(--line2); border-radius:14px; background:repeating-linear-gradient(to bottom,#fffdf8 0,#fffdf8 34px,#f1e8da 34px,#f1e8da 35px); position:relative; overflow:hidden; touch-action:none; }
+  .sign-canvas-box canvas { display:block; width:100%; touch-action:none; cursor:crosshair; }
+  .canvas-ph { position:absolute; inset:0; display:grid; place-items:center; pointer-events:none; color:#b6a595; font-size:14px; font-weight:600; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:10px 16px; border-radius:12px; border:1px solid var(--line2); background:var(--paper); color:var(--ink); font-size:14.5px; font-weight:700; line-height:1.2; text-decoration:none; }
+  .btn:active { transform:translateY(1px); }
+  .btn-primary { background:var(--rose); border-color:var(--rose); color:#fff; }
+  .btn-sage { background:var(--sage); border-color:var(--sage); color:#fff; }
+  .btn-outline { background:var(--paper); border-color:var(--line2); color:var(--rose-deep); }
+  .btn-ghost { background:transparent; border-color:transparent; color:var(--ink2); }
+  .btn-sm { min-height:40px; padding:8px 11px; font-size:13px; border-radius:10px; }
+  .btn-block { width:100%; }
+  .btn[disabled] { opacity:.42; cursor:not-allowed; }
+  .sign-done { background:var(--sage-soft); color:var(--sage-deep); border-radius:16px; padding:14px 16px; margin-top:10px; }
+  .sign-done b { display:block; font-size:17px; font-weight:800; }
+  .sign-done span { font-size:13px; }
+  .done-acts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+  .done-acts .wide { grid-column:1 / -1; }
+  .code-box { width:100%; min-height:88px; padding:9px 11px; border:1px solid var(--line2); border-radius:10px; background:var(--paper2); font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; line-height:1.5; word-break:break-all; }
+  .tip { background:var(--sage-soft); border-radius:12px; padding:9px 12px; font-size:12.8px; color:var(--sage-deep); line-height:1.6; margin-top:9px; }
+  .msg { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:22px 18px; font-size:14.5px; line-height:1.7; }
+  .toast { position:fixed; left:50%; bottom:26px; transform:translateX(-50%); background:#2e2422; color:#fffdf8; padding:11px 18px; border-radius:999px; font-size:13.5px; font-weight:600; z-index:90; opacity:0; transition:opacity .2s; pointer-events:none; max-width:calc(100vw - 32px); text-align:center; }
+  .toast.show { opacity:1; }
+  #printArea { display:none; }
+  @media print {
+    @page { size:A4; margin:14mm 15mm; }
+    html, body { background:#fff !important; }
+    .wrap { padding:0 !important; max-width:none !important; }
+    #signApp, .toast { display:none !important; }
+    #printArea { display:block !important; }
+    #printArea .doc { padding:0; font-size:10.5pt; line-height:1.7; color:#000; }
+    #printArea .doc h2.doc-title { font-size:19pt; }
+    #printArea .doc .art { font-size:10.5pt; margin:11px 0 2px; color:#3a2a25; }
+    #printArea .doc table.party, #printArea .doc table.data { font-size:9.6pt; }
+    #printArea .doc .art, #printArea .doc .sign-box, #printArea .doc table { break-inside:avoid; }
+  }
+</style>
+<div class="wrap">
+  <div id="signApp"><div class="msg">계약서를 불러오는 중…</div></div>
+  <div id="printArea" aria-hidden="true"></div>
+</div>
+<div class="toast" id="signToast" role="status" aria-live="polite"></div>
+<script id="signData" type="application/json">null</script>
+<script>
+(function () {
+  'use strict';
+  var root = document.getElementById('signApp');
+  var toastEl = document.getElementById('signToast');
+  var toastTimer = null;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2300);
+  }
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function num(v) { var n = Number(String(v == null ? 0 : v).replace(/[^0-9.\-]/g, '')); return isFinite(n) ? n : 0; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtDT(iso) { if (!iso) return ''; var d = new Date(iso); if (isNaN(d.getTime())) return String(iso); return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+  function fnv1a(str) { var h = 0x811c9dc5; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = (h + (h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24)) >>> 0; } return ('00000000' + h.toString(16)).slice(-8); }
+  function artTitle(a) { return a.name ? ('제' + a.num + '조(' + a.name + ')') : (a.title || ''); }
+  function isNumPara(p) { return /^[①-⑳]/.test(p); }
+
+  function partyTableHTML(parties) {
+    var h = '<table class="party"><tbody>';
+    (parties || []).forEach(function (g) {
+      h += '<tr class="grp"><th colspan="2">' + esc(g.label) + '</th></tr>';
+      (g.rows || []).forEach(function (r) { h += '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>'; });
+    });
+    return h + '</tbody></table>';
+  }
+  function tableHTML(t) {
+    if (!t) return '';
+    var h = '<table class="data"><thead><tr>';
+    (t.cols || []).forEach(function (c) { h += '<th>' + esc(c) + '</th>'; });
+    h += '</tr></thead><tbody>';
+    (t.rows || []).forEach(function (row, ri) {
+      var total = t.totalLast && ri === (t.rows.length - 1);
+      h += '<tr' + (total ? ' class="total"' : '') + '>';
+      row.forEach(function (cell, ci) { h += '<td' + ((t.alignLeft && t.alignLeft[ci]) ? ' class="l"' : '') + '>' + esc(cell) + '</td>'; });
+      h += '</tr>';
+    });
+    if (t.total) {
+      h += '<tr class="total">';
+      t.total.forEach(function (cell, ci) { h += '<td' + ((t.alignLeft && t.alignLeft[ci]) ? ' class="l"' : '') + '>' + esc(cell) + '</td>'; });
+      h += '</tr>';
+    }
+    return h + '</tbody></table>';
+  }
+  function docHTML(model) {
+    var h = '<div class="doc"><div class="doc-top">';
+    h += '<p class="doc-org">' + esc(model.org) + '</p>';
+    h += '<h2 class="doc-title">' + esc(model.title) + '</h2>';
+    if (model.subTitle) h += '<p class="doc-sub" style="font-size:13px;font-weight:700;color:#63463f;letter-spacing:.04em;margin:2px 0 0">' + esc(model.subTitle) + '</p>';
+    if (model.sub) h += '<p class="doc-sub">' + esc(model.sub) + '</p>';
+    h += '<span class="doc-badge">' + esc(model.badge || '') + '</span></div>';
+    (model.warns || []).forEach(function (wn) { h += '<p class="doc-warn">⚠ ' + esc(wn) + '</p>'; });
+    h += partyTableHTML(model.parties);
+    (model.articles || []).forEach(function (a) {
+      h += '<h3 class="art">' + esc(artTitle(a)) + '</h3>';
+      (a.paras || []).forEach(function (p) { h += '<p' + (isNumPara(p) ? ' class="p2"' : '') + '>' + esc(p) + '</p>'; });
+      if (a.table) h += tableHTML(a.table);
+      (a.afterTable || []).forEach(function (p) { h += '<p' + (isNumPara(p) ? ' class="p2"' : '') + '>' + esc(p) + '</p>'; });
+    });
+    if (model.closing) h += '<p class="doc-foot">' + esc(model.closing) + '</p>';
+    h += '<p class="sign-date">체결일: ' + esc(model.sign.dateText) + '</p>';
+    var u = model.sign.user, wk = model.sign.worker;
+    h += '<div class="sign-grid">';
+    h += '<div class="sign-box"><span class="sign-role">사용자 (사업주)</span><span class="sign-name">' + esc(u.name) + '</span><div class="sign-img-wrap">';
+    if (u.img) h += '<img class="stamp" src="' + esc(u.img) + '" alt="사업주 직인" style="width:' + (u.imgSize || 80) + 'px" />';
+    else h += '<span class="blank">' + esc(u.sub || '(대표자 서명/직인)') + '</span>';
+    h += '</div></div>';
+    h += '<div class="sign-box"><span class="sign-role">근로자</span><span class="sign-name">' + esc(wk.name) + '</span><div class="sign-img-wrap">';
+    if (wk.img) h += '<img src="' + esc(wk.img) + '" alt="근로자 서명" />';
+    else h += '<span class="blank">' + esc(wk.sub || '(서명)') + '</span>';
+    h += '</div>';
+    if (wk.signed && wk.signedAt) h += '<span class="signed-tag">✓ 전자서명 완료 · ' + esc(wk.signedAt) + '</span>';
+    h += '</div></div></div>';
+    return h;
+  }
+
+  /* ---------- 해시(#data=) 인코딩 해제 ---------- */
+  function b64urlToBytes(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var bin = atob(s); var u8 = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8; }
+  function bytesToB64url(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+  function utf8ToB64url(str) { return bytesToB64url(new TextEncoder().encode(str)); }
+  function b64urlToUtf8(b64) { return new TextDecoder().decode(b64urlToBytes(b64)); }
+  function gzipB64url(str) {
+    if (typeof CompressionStream === 'undefined') return Promise.resolve('');
+    try {
+      var stream = new Blob([new TextEncoder().encode(str)]).stream().pipeThrough(new CompressionStream('gzip'));
+      return new Response(stream).arrayBuffer().then(function (buf) { return bytesToB64url(new Uint8Array(buf)); }).catch(function () { return ''; });
+    } catch (e) { return Promise.resolve(''); }
+  }
+  function decodeHashPayload(enc) {
+    enc = String(enc || '');
+    if (enc.indexOf('gz1.') === 0) {
+      if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('unsupported'));
+      var u8 = b64urlToBytes(enc.slice(4));
+      var stream = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+      return new Response(stream).arrayBuffer().then(function (buf) { return JSON.parse(new TextDecoder().decode(new Uint8Array(buf))); });
+    }
+    var raw = enc.indexOf('j1.') === 0 ? enc.slice(3) : enc;
+    return Promise.resolve(JSON.parse(b64urlToUtf8(raw)));
+  }
+
+  /* ---------- PNG 내보내기 (계약서 캔버스 렌더러) ---------- */
+  function loadImg(src) {
+    return new Promise(function (resolve) {
+      if (!src) { resolve(null); return; }
+      var im = new Image();
+      im.onload = function () { resolve(im); };
+      im.onerror = function () { resolve(null); };
+      im.src = src;
+    });
+  }
+  function wrapLines(ctx, text, maxW) {
+    var out = [];
+    String(text).split('\n').forEach(function (par) {
+      var line = '';
+      var chars = Array.from(par);
+      for (var i = 0; i < chars.length; i++) {
+        var ch = chars[i];
+        var test = line + ch;
+        if (ctx.measureText(test).width > maxW && line.length > 0) {
+          var si = line.lastIndexOf(' ');
+          if (si > line.length * 0.5 && ch !== ' ') { out.push(line.slice(0, si)); line = line.slice(si + 1) + ch; }
+          else { out.push(line); line = (ch === ' ') ? '' : ch; }
+        } else line = test;
+      }
+      out.push(line);
+    });
+    return out;
+  }
+  function drawDataTable(x, t, x0, y, maxW, SANS) {
+    var cols = t.cols || [], n = cols.length || 1;
+    var weights = cols.map(function (c, i) { return (t.alignLeft && t.alignLeft[i]) ? 1.5 : 1; });
+    var sum = weights.reduce(function (a, b) { return a + b; }, 0);
+    var ws = weights.map(function (w) { return Math.round(maxW * w / sum); });
+    ws[n - 1] = maxW - ws.slice(0, n - 1).reduce(function (a, b) { return a + b; }, 0);
+    function row(cells, isHead, isTotal) {
+      x.font = (isHead || isTotal ? '700 ' : '400 ') + '23px ' + SANS;
+      var linesArr = cells.map(function (c, i) { return wrapLines(x, String(c), ws[i] - 16); });
+      var maxLines = Math.max.apply(null, linesArr.map(function (l) { return l.length; }));
+      var h = Math.max(46, 12 + maxLines * 32);
+      for (var i = 0; i < n; i++) {
+        var cx = x0 + ws.slice(0, i).reduce(function (a, b) { return a + b; }, 0);
+        x.fillStyle = isHead ? '#faf3ea' : (isTotal ? '#faf6ef' : '#ffffff');
+        x.fillRect(cx, y, ws[i], h);
+        x.strokeStyle = '#e2d4c3'; x.lineWidth = 2; x.strokeRect(cx, y, ws[i], h);
+        x.fillStyle = isHead || isTotal ? '#63463f' : '#241b18';
+        x.textAlign = (t.alignLeft && t.alignLeft[i]) ? 'left' : 'center';
+        var tx = (t.alignLeft && t.alignLeft[i]) ? cx + 10 : cx + ws[i] / 2;
+        linesArr[i].forEach(function (ln, li) { x.fillText(ln, tx, y + 31 + li * 32); });
+      }
+      x.textAlign = 'left';
+      return y + h;
+    }
+    y = row(cols, true, false);
+    (t.rows || []).forEach(function (r, ri) { y = row(r, false, t.totalLast && ri === t.rows.length - 1); });
+    if (t.total) y = row(t.total, false, true);
+    return y;
+  }
+  function docToPngDataUrl(model) {
+    return new Promise(function (resolve, reject) {
+      Promise.all([loadImg(model.sign.user.img), loadImg(model.sign.worker.img)]).then(function (imgs) {
+        try {
+          var W = 1240, PAD = 84;
+          var cv = document.createElement('canvas');
+          cv.width = W; cv.height = 9000;
+          var x = cv.getContext('2d');
+          x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, 9000);
+          x.textBaseline = 'alphabetic';
+          var maxW = W - PAD * 2;
+          var SANS = '"Pretendard", "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
+          var SERIF = '"Hahmlet", "Noto Serif CJK KR", "Malgun Gothic", serif';
+          var y = PAD + 26;
+          x.textAlign = 'center';
+          x.fillStyle = '#7c5a52'; x.font = '700 28px ' + SANS;
+          x.fillText(model.org, W / 2, y); y += 62;
+          x.fillStyle = '#241b18';
+          var tSize = model.title.length > 14 ? 50 : 58;
+          x.font = '700 ' + tSize + 'px ' + SERIF;
+          wrapLines(x, model.title, maxW).forEach(function (ln) { x.fillText(ln, W / 2, y); y += tSize + 16; });
+          if (model.subTitle) { x.font = '700 26px ' + SANS; x.fillStyle = '#63463f'; x.fillText(model.subTitle, W / 2, y); y += 40; }
+          if (model.sub) { x.font = '400 26px ' + SANS; x.fillStyle = '#7a6a66'; x.fillText(model.sub, W / 2, y); y += 38; }
+          x.strokeStyle = '#7c5a52'; x.lineWidth = 4;
+          x.beginPath(); x.moveTo(PAD, y); x.lineTo(W - PAD, y); x.stroke();
+          y += 44;
+          (model.warns || []).forEach(function (wn) {
+            x.fillStyle = '#a8322a'; x.font = '700 24px ' + SANS; x.textAlign = 'left';
+            wrapLines(x, '⚠ ' + wn, maxW).forEach(function (ln) { x.fillText(ln, PAD, y); y += 36; });
+            y += 6;
+          });
+          x.textAlign = 'left';
+          var labelW = 250;
+          (model.parties || []).forEach(function (g) {
+            x.fillStyle = '#f3e6df'; x.fillRect(PAD, y - 32, maxW, 46);
+            x.strokeStyle = '#e2d4c3'; x.lineWidth = 2; x.strokeRect(PAD, y - 32, maxW, 46);
+            x.fillStyle = '#63463f'; x.font = '700 26px ' + SANS;
+            x.fillText(g.label, PAD + maxW / 2 - x.measureText(g.label).width / 2, y);
+            y += 46;
+            (g.rows || []).forEach(function (r) {
+              x.fillStyle = '#faf3ea'; x.fillRect(PAD, y - 32, labelW, 46);
+              x.strokeStyle = '#e2d4c3'; x.lineWidth = 2;
+              x.strokeRect(PAD, y - 32, labelW, 46);
+              x.strokeRect(PAD + labelW, y - 32, maxW - labelW, 46);
+              x.fillStyle = '#63463f'; x.font = '700 24px ' + SANS;
+              x.fillText(r[0], PAD + 16, y);
+              x.fillStyle = '#241b18'; x.font = '400 24px ' + SANS;
+              var vlines = wrapLines(x, String(r[1]), maxW - labelW - 28);
+              x.fillText(vlines[0] + (vlines.length > 1 ? ' …' : ''), PAD + labelW + 14, y);
+              y += 46;
+            });
+            y += 10;
+          });
+          y += 12;
+          (model.articles || []).forEach(function (a) {
+            x.fillStyle = '#5b3e37'; x.font = '800 29px ' + SANS; x.textAlign = 'left';
+            x.fillText(artTitle(a), PAD, y); y += 44;
+            x.fillStyle = '#241b18'; x.font = '400 26px ' + SANS;
+            (a.paras || []).forEach(function (p) {
+              var hang = /^[①-⑳]/.test(p) ? 34 : 0;
+              wrapLines(x, p, maxW - hang).forEach(function (ln, i) { x.fillText(ln, PAD + (i === 0 ? 0 : hang), y); y += 40; });
+              y += 2;
+            });
+            if (a.table) { y += 8; y = drawDataTable(x, a.table, PAD, y, maxW, SANS); y += 12; }
+            (a.afterTable || []).forEach(function (p) {
+              var hang = /^[①-⑳]/.test(p) ? 34 : 0;
+              wrapLines(x, p, maxW - hang).forEach(function (ln, i) { x.fillText(ln, PAD + (i === 0 ? 0 : hang), y); y += 40; });
+              y += 2;
+            });
+            y += 8;
+          });
+          x.textAlign = 'center'; x.fillStyle = '#5b4e4a'; x.font = '400 25px ' + SANS;
+          x.fillText(model.closing || '', W / 2, y); y += 54;
+          x.fillStyle = '#241b18'; x.font = '700 30px ' + SANS;
+          x.fillText('체결일: ' + model.sign.dateText, W / 2, y); y += 56;
+          var boxGap = 26, boxW = (maxW - boxGap) / 2, boxH = 260;
+          var boxes = [ { b: model.sign.user, img: imgs[0], x0: PAD }, { b: model.sign.worker, img: imgs[1], x0: PAD + boxW + boxGap } ];
+          boxes.forEach(function (bx) {
+            x.fillStyle = '#fffdf9'; x.fillRect(bx.x0, y, boxW, boxH);
+            x.strokeStyle = '#d9c9b6'; x.lineWidth = 2; x.strokeRect(bx.x0, y, boxW, boxH);
+            x.textAlign = 'left';
+            x.fillStyle = '#7c5a52'; x.font = '700 21px ' + SANS;
+            x.fillText(bx.b.role === '사용자' ? '사용자 (사업주)' : '근로자', bx.x0 + 20, y + 36);
+            x.fillStyle = '#241b18'; x.font = '700 26px ' + SANS;
+            x.fillText(bx.b.name, bx.x0 + 20, y + 72);
+            var cxc = bx.x0 + boxW / 2, cym = y + 165;
+            if (bx.img) {
+              var maxIh = 130, maxIw = boxW - 60;
+              var sc = Math.min(maxIh / bx.img.height, maxIw / bx.img.width, 1);
+              var iw = bx.img.width * sc, ih = bx.img.height * sc;
+              x.drawImage(bx.img, cxc - iw / 2, cym - ih / 2, iw, ih);
+            } else {
+              x.strokeStyle = '#cfc0ae'; x.setLineDash([8, 6]); x.lineWidth = 2;
+              x.strokeRect(cxc - 120, cym - 34, 240, 68);
+              x.setLineDash([]);
+              x.fillStyle = '#9a8b87'; x.font = '400 22px ' + SANS; x.textAlign = 'center';
+              x.fillText(bx.b.sub || '(서명)', cxc, cym + 8);
+            }
+            if (bx.b.signed && bx.b.signedAt) {
+              x.textAlign = 'center'; x.fillStyle = '#4e6e63'; x.font = '700 21px ' + SANS;
+              x.fillText('✓ 전자서명 완료 · ' + bx.b.signedAt, cxc, y + boxH - 18);
+            }
+            x.textAlign = 'left';
+          });
+          y += boxH + 20;
+          var outH = Math.min(9000, Math.ceil(y + PAD - 20));
+          var out = document.createElement('canvas');
+          out.width = W; out.height = outH;
+          out.getContext('2d').drawImage(cv, 0, 0);
+          resolve(out.toDataURL('image/png'));
+        } catch (err) { reject(err); }
+      });
+    });
+  }
+
+  /* ---------- 서명 화면 ---------- */
+  var P = null;
+  var state = { docRead: false, chk1: false, chk2: false, hasInk: false };
+  var ctl = null;
+
+  function showErr(msg) { root.innerHTML = '<div class="msg">' + esc(msg) + '</div>'; }
+
+  function boot() {
+    var dataEl = document.getElementById('signData');
+    var emb = null;
+    try { emb = JSON.parse(String(dataEl.textContent || '').trim() || 'null'); } catch (e) { emb = null; }
+    if (emb && emb.doc) { P = emb; render(); return; }
+    var hsh = String(location.hash || '').replace(/^#/, '');
+    var m = /(?:^|&)data=([^&]+)/.exec(hsh);
+    if (m) {
+      decodeHashPayload(decodeURIComponent(m[1])).then(function (p) {
+        if (!p || !p.doc) throw new Error('bad');
+        P = p; render();
+      }).catch(function () { showErr('링크에 담긴 계약서 정보를 읽을 수 없어요. 링크 주소가 잘리지 않았는지 확인한 뒤 원장님께 다시 받아 주세요.'); });
+    } else {
+      showErr('서명할 계약서 정보가 없어요. 원장님이 보내드린 서명 링크나 파일을 다시 열어 주세요.');
+    }
+  }
+
+  function render() {
+    var doc = P.doc;
+    var T = P.typeLabel || (doc.badge || '');
+    var h = '';
+    h += '<div class="hero"><p class="org">' + esc(P.org || doc.org || '') + ' · 2027학년도 근로계약서 전자서명</p>' +
+      '<h1>' + esc(doc.title || '근로계약서') + '</h1>' +
+      '<p>' + esc(P.name || '(성명)') + ' 선생님 · ' + esc(T) + (doc.subTitle ? ' · ' + esc(doc.subTitle) : '') + ' · 아래 계약서를 끝까지 확인한 뒤 서명해 주세요.</p>' +
+      '<div class="steps" id="signSteps"><div class="step on" data-step="1"><i>1</i>내용 확인</div><div class="step" data-step="2"><i>2</i>확인 체크</div><div class="step" data-step="3"><i>3</i>전자서명</div></div></div>';
+    h += '<div class="doc-scroll" id="docScroll" tabindex="0">' + docHTML(doc) + '</div>';
+    h += '<p class="scroll-hint" id="scrollHint">계약서를 아래로 끝까지 내려 모두 확인해 주세요 ↓</p>';
+    h += '<div class="card locked" id="cardChk"><h3><span class="n">1</span>확인 항목</h3>' +
+      '<p class="lead">계약서를 끝까지 확인한 뒤 두 항목에 체크해 주세요.</p>' +
+      '<div class="chk-row"><input type="checkbox" id="chk1" /><label for="chk1">위 근로계약서의 임금ㆍ소정근로시간ㆍ휴게시간ㆍ휴일ㆍ연차 유급휴가 등 근로조건을 확인하였습니다.</label></div>' +
+      '<div class="chk-row"><input type="checkbox" id="chk2" /><label for="chk2">근로기준법 제17조에 따라 이 계약서를 서면(전자문서)으로 교부받는 것에 동의합니다.</label></div></div>';
+    h += '<div class="card" id="cardSign"><h3><span class="n">2</span>손글씨 전자서명</h3>' +
+      '<p class="lead">아래 칸에 손가락(또는 마우스)으로 서명해 주세요. 서명은 계약서 교부 확인에 사용됩니다.</p>' +
+      '<div class="sign-canvas-box"><canvas id="signCanvas"></canvas><div class="canvas-ph" id="signPh">여기에 서명</div></div>' +
+      '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap"><button class="btn btn-sm" id="btnClear" type="button">지우기</button><button class="btn btn-sm" id="btnRedraw" type="button">다시 그리기</button></div></div>';
+    h += '<div style="margin-top:12px"><p id="needTxt" style="text-align:center;font-size:12.5px;color:var(--muted);margin:0 0 8px"></p>' +
+      '<button class="btn btn-primary btn-block" id="btnDone" type="button" disabled style="min-height:54px;font-size:16px">서명 완료</button></div>';
+    root.innerHTML = h;
+    bindView();
+  }
+
+  function setupCanvas(cv, ph) {
+    var box = cv.parentElement;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var cssW = Math.max(200, box.clientWidth || 300);
+    var cssH = 190;
+    cv.style.height = cssH + 'px';
+    cv.width = Math.round(cssW * dpr);
+    cv.height = Math.round(cssH * dpr);
+    var x = cv.getContext('2d');
+    x.scale(dpr, dpr);
+    x.lineWidth = 3.4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = '#1d2532';
+    var drawing = false, lastX = 0, lastY = 0, len = 0;
+    var strokes = [];
+    function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left), y: (e.clientY - r.top) }; }
+    function down(e) {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      e.preventDefault();
+      drawing = true;
+      var p = pos(e);
+      lastX = p.x; lastY = p.y;
+      strokes.push([[Math.round(p.x), Math.round(p.y)]]);
+      x.beginPath(); x.moveTo(p.x, p.y);
+      if (cv.setPointerCapture && e.pointerId !== undefined) { try { cv.setPointerCapture(e.pointerId); } catch (err) {} }
+      if (ph) ph.style.display = 'none';
+    }
+    function move(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      var p = pos(e);
+      x.lineTo(p.x, p.y); x.stroke();
+      len += Math.abs(p.x - lastX) + Math.abs(p.y - lastY);
+      lastX = p.x; lastY = p.y;
+      var st = strokes[strokes.length - 1];
+      if (st) {
+        var last = st[st.length - 1];
+        if (!last || Math.abs(p.x - last[0]) + Math.abs(p.y - last[1]) >= 3) st.push([Math.round(p.x), Math.round(p.y)]);
+      }
+      if (len > 24 && !state.hasInk) { state.hasInk = true; updateUI(); }
+    }
+    function up(e) {
+      if (!drawing) return;
+      drawing = false;
+      try { if (cv.releasePointerCapture && e.pointerId !== undefined) cv.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
+    if (window.PointerEvent) {
+      cv.addEventListener('pointerdown', down);
+      cv.addEventListener('pointermove', move);
+      cv.addEventListener('pointerup', up);
+      cv.addEventListener('pointercancel', up);
+      cv.addEventListener('pointerleave', up);
+    } else {
+      cv.addEventListener('mousedown', down);
+      cv.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', up);
+      cv.addEventListener('touchstart', function (e) { var t = e.touches[0]; down({ clientX: t.clientX, clientY: t.clientY, preventDefault: function () { e.preventDefault(); } }); }, { passive: false });
+      cv.addEventListener('touchmove', function (e) { var t = e.touches[0]; move({ clientX: t.clientX, clientY: t.clientY, preventDefault: function () { e.preventDefault(); } }); }, { passive: false });
+      cv.addEventListener('touchend', function () { up({}); });
+    }
+    return {
+      clear: function () { x.clearRect(0, 0, cv.width, cv.height); strokes = []; len = 0; state.hasInk = false; if (ph) ph.style.display = 'grid'; updateUI(); },
+      strokes: function () { return strokes.map(function (st) { return st.slice(); }); },
+      hasInk: function () { return len > 24; },
+      cssW: cssW, cssH: cssH,
+      trim: function () {
+        var w = cv.width, h = cv.height;
+        var data = x.getImageData(0, 0, w, h).data;
+        var minX = w, minY = h, maxX = -1, maxY = -1;
+        for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) { if (data[(yy * w + xx) * 4 + 3] > 8) { if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (yy < minY) minY = yy; if (yy > maxY) maxY = yy; } }
+        if (maxX < 0) return '';
+        var pad = 16;
+        minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad); maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
+        var out = document.createElement('canvas'); out.width = maxX - minX + 1; out.height = maxY - minY + 1;
+        out.getContext('2d').drawImage(cv, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+        return out.toDataURL('image/png');
+      }
+    };
+  }
+
+  function updateUI() {
+    var ready = state.docRead && state.chk1 && state.chk2 && state.hasInk;
+    var btn = document.getElementById('btnDone');
+    if (btn) btn.disabled = !ready;
+    var need = document.getElementById('needTxt');
+    if (need) {
+      var miss = [];
+      if (!state.docRead) miss.push('계약서 끝까지 확인');
+      if (!state.chk1 || !state.chk2) miss.push('확인 항목 2개 체크');
+      if (!state.hasInk) miss.push('손글씨 서명');
+      need.textContent = miss.length ? '남은 단계: ' + miss.join(' · ') : '모든 단계를 마쳤어요. 아래 버튼을 눌러 주세요.';
+    }
+    var chkCard = document.getElementById('cardChk');
+    if (chkCard) chkCard.classList.toggle('locked', !state.docRead);
+    var steps = document.querySelectorAll('#signSteps .step');
+    if (steps.length === 3) {
+      steps[0].className = 'step ' + (state.docRead ? 'done' : 'on');
+      steps[1].className = 'step ' + ((state.chk1 && state.chk2) ? 'done' : (state.docRead ? 'on' : ''));
+      steps[2].className = 'step ' + (state.hasInk ? 'done' : ((state.chk1 && state.chk2) ? 'on' : ''));
+    }
+  }
+
+  function bindView() {
+    var sc = document.getElementById('docScroll');
+    var hint = document.getElementById('scrollHint');
+    function checkScroll() {
+      if (state.docRead || !sc) return;
+      if (sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 32) {
+        state.docRead = true; if (hint) hint.classList.add('hide'); updateUI();
+      }
+    }
+    if (sc) {
+      sc.addEventListener('scroll', checkScroll);
+      setTimeout(function () { if (sc.scrollHeight <= sc.clientHeight + 8) { state.docRead = true; if (hint) hint.classList.add('hide'); updateUI(); } }, 60);
+    }
+    var chk1 = document.getElementById('chk1'), chk2 = document.getElementById('chk2');
+    if (chk1) chk1.addEventListener('change', function () {
+      if (!state.docRead) { chk1.checked = false; toast('계약서를 끝까지 확인한 뒤 체크해 주세요'); return; }
+      state.chk1 = chk1.checked; updateUI();
+    });
+    if (chk2) chk2.addEventListener('change', function () {
+      if (!state.docRead) { chk2.checked = false; toast('계약서를 끝까지 확인한 뒤 체크해 주세요'); return; }
+      state.chk2 = chk2.checked; updateUI();
+    });
+    var cv = document.getElementById('signCanvas');
+    if (cv) { ctl = setupCanvas(cv, document.getElementById('signPh')); }
+    var bc = document.getElementById('btnClear'), br = document.getElementById('btnRedraw');
+    if (bc) bc.addEventListener('click', function () { if (ctl) ctl.clear(); });
+    if (br) br.addEventListener('click', function () { if (ctl) ctl.clear(); toast('지웠어요. 다시 서명해 주세요'); });
+    var bd = document.getElementById('btnDone');
+    if (bd) bd.addEventListener('click', finish);
+    updateUI();
+  }
+
+  function finish() {
+    if (!(state.docRead && state.chk1 && state.chk2 && state.hasInk) || !ctl) return;
+    var sigUrl = ctl.trim();
+    if (!sigUrl) { toast('서명을 먼저 그려 주세요'); return; }
+    var at = new Date().toISOString();
+    P.doc.sign.worker.img = sigUrl;
+    P.doc.sign.worker.signed = true;
+    P.doc.sign.worker.signedAt = fmtDT(at);
+    var payload = { v: 1, id: P.id, n: P.name || '', at: at, fp: P.fp || '', w: ctl.cssW, h: ctl.cssH, lw: 3.4, s: ctl.strokes() };
+    payload.ck = fnv1a(JSON.stringify(payload));
+    var json = JSON.stringify(payload);
+    gzipB64url(json).then(function (gz) {
+      var code = gz ? ('DHC1.' + gz) : ('DHC0.' + utf8ToB64url(json));
+      showDone(at, code);
+    });
+  }
+
+  function showDone(at, code) {
+    var doc = P.doc;
+    var h = '';
+    h += '<div class="sign-done"><b>✓ 서명 완료</b><span>' + esc(P.name || '') + ' 선생님 · ' + esc(fmtDT(at)) + ' 전자서명 · 원장 직인과 선생님 서명이 함께 있는 완성본입니다.</span></div>';
+    h += '<div class="doc-scroll done" style="margin-top:10px">' + docHTML(doc) + '</div>';
+    h += '<div class="card" style="border-color:var(--sage)"><h3><span class="n">3</span>서명 완료 코드 보내기</h3>' +
+      '<p class="lead">아래 <b>서명 완료 코드 복사</b>를 눌러 원장님께 카톡으로 보내 주세요. 원장님 앱에 <b>✓ 서명완료</b>로 자동 반영돼요.</p>' +
+      '<textarea class="code-box" id="codeBox" readonly>' + esc(code) + '</textarea>' +
+      '<div class="done-acts">' +
+      '<button class="btn btn-sage wide" id="btnCopyCode" type="button">📋 서명 완료 코드 복사</button>' +
+      '<button class="btn btn-primary" id="btnSavePng" type="button">서명본 PNG 저장</button>' +
+      '<button class="btn btn-outline" id="btnSavePdf" type="button">PDF / 인쇄 저장</button>' +
+      '</div>' +
+      '<div class="tip">PDF·이미지 저장이 안 되는 카톡 안 화면이라면 먼저 <b>브라우저에서 열기</b>(⋮ → 다른 브라우저로 열기)를 눌러 주세요. 서명 완료 코드만 보내셔도 계약서에 서명이 반영돼요.</div></div>';
+    root.innerHTML = h;
+    window.scrollTo(0, 0);
+    var box = document.getElementById('codeBox');
+    document.getElementById('btnCopyCode').addEventListener('click', function () {
+      var ok = false;
+      try { box.focus(); box.select(); box.setSelectionRange(0, box.value.length); ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      if (ok) toast('서명 완료 코드를 복사했어요. 카톡으로 보내 주세요.');
+      else { box.focus(); box.select(); toast('코드가 선택됐어요. 길게 눌러 복사해 주세요.'); }
+    });
+    document.getElementById('btnSavePdf').addEventListener('click', function () {
+      var pa = document.getElementById('printArea');
+      pa.innerHTML = docHTML(doc);
+      try { window.print(); } catch (e) { toast('이 화면에서는 인쇄 창을 열 수 없어요'); }
+    });
+    document.getElementById('btnSavePng').addEventListener('click', function () {
+      toast('이미지를 준비하고 있어요…');
+      docToPngDataUrl(doc).then(function (url) {
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = (P.org || '근로계약서') + '_근로계약서_' + (P.name || '') + '_' + (P.typeLabel || '') + '.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        toast('서명본 이미지(PNG)를 저장했어요');
+      }).catch(function () { toast('이미지 저장에 실패했어요'); });
+    });
+  }
+
+  window.addEventListener('afterprint', function () { var pa = document.getElementById('printArea'); if (pa) pa.innerHTML = ''; });
+  boot();
+})();
+</script>
+  
+</body>
+</html>
